@@ -1,0 +1,93 @@
+name: JanusEmulator
+options:
+  bundleIdPrefix: com.rntinfosec
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    # Apple silicon only (M1–M6). The emulator needs the arm64 system image + Hypervisor.framework.
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: NO
+
+targets:
+  JanusEmulator:
+    type: application
+    platform: macOS
+    sources:
+      - path: JanusEmulator
+      - path: Payload
+        type: folder
+        buildPhase: resources
+    dependencies:
+      # Ships the MCP server inside the app at Contents/MacOS/janus-mcp.
+      - target: janus-mcp
+        embed: true
+        codeSign: true
+        copy:
+          destination: executables
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rntinfosec.JanusEmulator
+        PRODUCT_NAME: Janus Emulator
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Janus Emulator
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© RNT Infosec"
+        INFOPLIST_KEY_NSAppleEventsUsageDescription: "Janus Emulator opens Terminal to give you a root shell on the emulator."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: JanusEmulator/JanusEmulator.entitlements
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: YES
+        COMBINE_HIDPI_IMAGES: YES
+
+  janus-mcp:
+    type: tool
+    platform: macOS
+    sources:
+      - path: JanusMCP
+      # Shared with the app (no UI).
+      - path: JanusEmulator/Config/JanusConfig.swift
+      - path: JanusEmulator/Engine/PipelineStep.swift
+      - path: JanusEmulator/Services
+      - path: JanusEmulator/Steps/Steps.swift
+    settings:
+      base:
+        PRODUCT_NAME: janus-mcp
+        PRODUCT_BUNDLE_IDENTIFIER: com.rntinfosec.JanusEmulator.mcp
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: YES
+        SKIP_INSTALL: YES
+
+  JanusEmulatorTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: JanusEmulatorTests
+    dependencies:
+      - target: JanusEmulator
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rntinfosec.JanusEmulatorTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Janus Emulator.app/Contents/MacOS/Janus Emulator"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  JanusEmulator:
+    build:
+      targets:
+        JanusEmulator: all
+        janus-mcp: all
+        JanusEmulatorTests: [test]
+    test:
+      targets:
+        - JanusEmulatorTests

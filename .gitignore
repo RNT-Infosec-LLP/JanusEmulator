@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Build output
+build/
+dist/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Stale duplicate Xcode project (JanusEmulator.xcodeproj is the real one)
+JanusEmulator 2.xcodeproj/
+
+# Emulator log written by launch.sh
+emulator.log
+
+# Third-party payload binaries: not redistributed in git.
+# Drop your own APKs / Magisk modules in these folders before building.
+Payload/APK/*
+Payload/Modules/*
+!Payload/APK/.gitkeep
+!Payload/Modules/.gitkeep

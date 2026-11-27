@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Not sandboxed: the app runs java, sdkmanager, emulator and adb, and writes to ~/Library/Android. See SDD §11. -->
+	<key>com.apple.security.app-sandbox</key>
+	<false/>
+	<!-- Needed to ask Terminal to open a root shell. -->
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 120 584 680" width="584" height="680">
+  <title>Janus Emulator — mark (night)</title>
+  <defs>
+    <linearGradient id="left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8EEFF"/><stop offset="1" stop-color="#B8F5D8"/></linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2C6FF"/><stop offset="1" stop-color="#FFC8DE"/></linearGradient>
+    <radialGradient id="plate" cx="0.5" cy="0.4" r="0.75"><stop offset="0" stop-color="#232741"/><stop offset="1" stop-color="#0F111C"/></radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#glow)">
+    <g><line x1="604" y1="248" x2="676" y2="150" stroke="#D2C6FF" stroke-width="24" stroke-linecap="round"/>
+      <path d="M512 236 L604 244 L682 280 L730 342 L748 430 L742 520 L720 596 L686 656 L632 716 L568 762 L512 776 Z" fill="url(#right)"/></g>
+    <g transform="translate(1024 0) scale(-1 1)"><line x1="604" y1="248" x2="676" y2="150" stroke="#A8EEFF" stroke-width="24" stroke-linecap="round"/>
+      <path d="M512 236 L604 244 L682 280 L730 342 L748 430 L742 520 L720 596 L686 656 L632 716 L568 762 L512 776 Z" fill="url(#left)"/></g>
+  </g>
+  <rect x="505" y="236" width="14" height="540" fill="#0F111C"/>
+  <g><path d="M512 368 L616 376 L684 414 L676 500 L636 548 L610 622 L568 676 L512 694 Z" fill="#0F111C" stroke="#0F111C" stroke-width="10" stroke-linejoin="round"/>
+      <circle cx="606" cy="452" r="30" fill="#F2EEFF" filter="url(#glow)"/>
+      <line x1="706" y1="540" x2="688" y2="586" stroke="#0F111C" stroke-width="12" stroke-linecap="round" opacity="0.55"/>
+      <line x1="560" y1="626" x2="532" y2="626" stroke="#F2EEFF" stroke-width="10" stroke-linecap="round" opacity="0.8"/></g>
+    <g transform="translate(1024 0) scale(-1 1)"><path d="M512 368 L616 376 L684 414 L676 500 L636 548 L610 622 L568 676 L512 694 Z" fill="#0F111C" stroke="#0F111C" stroke-width="10" stroke-linejoin="round"/>
+      <circle cx="606" cy="452" r="30" fill="#E8FBFF" filter="url(#glow)"/>
+      <line x1="706" y1="540" x2="688" y2="586" stroke="#0F111C" stroke-width="12" stroke-linecap="round" opacity="0.55"/>
+      <line x1="560" y1="626" x2="532" y2="626" stroke="#E8FBFF" stroke-width="10" stroke-linecap="round" opacity="0.8"/></g>
+</svg>
