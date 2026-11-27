@@ -51,7 +51,7 @@ Tools are marked with MCP read-only and destructive hints, so clients that suppo
    "/Applications/Janus Emulator.app/Contents/MacOS/janus-mcp" --version
    ```
 
-   It should print `janus-emulator 1.0.0`.
+   It should print `janus-emulator` and the app version (for example `janus-emulator 1.0.1`).
 
 > The path contains a space. In JSON and TOML configs, put the whole path in one string, exactly as shown. Don't escape the space.
 

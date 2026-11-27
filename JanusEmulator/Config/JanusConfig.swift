@@ -41,6 +41,9 @@ enum JanusConfig {
         URL(string: "https://github.com/topjohnwu/Magisk/releases/download/v\(magiskVersion)/\(magiskFileName)")!
     }
 
+    /// SHA-256 of Magisk-v31.1.apk, as published in the GitHub release's asset digest.
+    static let magiskSHA256 = "89cefac0a318afa39fb3880c45c87b036c05bc1ebf02a7a715b7f8d7c26ac6e7"
+
     static let minJavaMajor = 17
     static let minFreeDiskBytes: Int64 = 20 * 1_000_000_000
     static let bootTimeout: TimeInterval = 300

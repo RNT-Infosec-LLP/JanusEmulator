@@ -85,7 +85,7 @@ Pure Swift 6 and SwiftUI. No Electron, no Python runtime, no third-party package
 
 ### Download
 
-Grab **`JanusEmulator-1.0.0-arm64.dmg`** from the [latest release](https://github.com/RNT-Infosec-LLP/JanusEmulator/releases/latest), open it, and drag **Janus Emulator** into **Applications**.
+Grab **`JanusEmulator-1.0.1-arm64.dmg`** from the [latest release](https://github.com/RNT-Infosec-LLP/JanusEmulator/releases/latest), open it, and drag **Janus Emulator** into **Applications**.
 
 The build is ad-hoc signed, not notarized yet, so the first launch needs one extra step: right-click the app, choose **Open**, then confirm. You can also run:
 
@@ -103,7 +103,7 @@ open JanusEmulator.xcodeproj          # ⌘R to run
 `Payload/APK` and `Payload/Modules` are empty in git. Add your own APKs and Magisk modules before you build. To produce the installer, run `./scripts/make-dmg.sh`.
 
 1. Pick **Rooted** or **Stock**.
-2. Press **Set Up**. Accept the Android SDK license when asked, and tap **Grant** once in the emulator's Magisk prompt.
+2. Press **Set Up**. Janus downloads Magisk, creates and roots the emulator, and installs your apps and modules.
 3. Press **Launch**. That's it.
 
 Prefer the command line?
@@ -208,7 +208,7 @@ Janus is in **active development**. Here's where it stands:
 - [x] MCP server with 17 tools over stdio and HTTP (tested live)
 - [x] Launch / Stop / Root shell
 - [ ] Automatic installers for JDK, SDK packages and the system image
-- [ ] AVD creation and Magisk ramdisk patching from the app
+- [x] Magisk download, AVD creation and ramdisk patching from the app (no tap needed for root)
 - [x] Downloadable `.dmg` installer (ad-hoc signed)
 - [ ] Developer ID signed and notarized `.dmg`
 

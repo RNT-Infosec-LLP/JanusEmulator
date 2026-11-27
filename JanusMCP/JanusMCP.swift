@@ -10,7 +10,7 @@ import Foundation
 @main
 struct JanusMCP {
     static let name = "janus-emulator"
-    static let version = "1.0.0"
+    static let version = "1.0.1"
 
     static func main() async {
         let args = Array(CommandLine.arguments.dropFirst())

@@ -1,7 +1,7 @@
 import Foundation
 import Darwin
 
-/// The ordered pipeline (SDD §5 and §6). Checks are real; installers land in the next milestone.
+/// The ordered pipeline (SDD §5 and §6). The SDK installers (Java → system image) are still check-only.
 enum Steps {
     static let all: [any PipelineStep] = [
         HostStep(), JavaStep(), CmdlineToolsStep(), LicensesStep(), PlatformToolsStep(),
@@ -169,7 +169,16 @@ struct MagiskAPKStep: PipelineStep {
     var variants: Set<EmulatorVariant> { rootedOnly }
 
     func check(_ ctx: StepContext) async -> CheckResult {
-        exists(ctx.paths.magiskAPK) ? .satisfied(nil) : .missing("Magisk isn’t downloaded yet.")
+        guard exists(ctx.paths.magiskAPK) else { return .missing("Magisk isn’t downloaded yet.") }
+        guard (try? Downloader.sha256(of: ctx.paths.magiskAPK)) == JanusConfig.magiskSHA256 else {
+            return .missing("The downloaded Magisk APK doesn’t match the official release.")
+        }
+        return .satisfied("Checksum verified")
+    }
+
+    func perform(_ ctx: StepContext) async throws {
+        try await Downloader.download(JanusConfig.magiskURL, to: ctx.paths.magiskAPK,
+                                      sha256: JanusConfig.magiskSHA256, log: ctx.log)
     }
 }
 
@@ -222,6 +231,10 @@ struct CreateAVDStep: PipelineStep {
         let name = ctx.variant.avdName
         return exists(ctx.paths.avdConfig(name)) ? .satisfied(name) : .missing("\(name) doesn’t exist yet.")
     }
+
+    func perform(_ ctx: StepContext) async throws {
+        try await AVDCreator.create(name: ctx.variant.avdName, paths: ctx.paths, log: ctx.log)
+    }
 }
 
 struct PatchRamdiskStep: PipelineStep {
@@ -234,6 +247,23 @@ struct PatchRamdiskStep: PipelineStep {
 
     func check(_ ctx: StepContext) async -> CheckResult {
         exists(ctx.paths.patchedRamdisk) ? .satisfied(nil) : .missing("Ramdisk isn’t patched yet.")
+    }
+
+    /// Boots the emulator stock once, patches the ramdisk on it with magiskboot, then shuts it down
+    /// so the next boot uses the patched copy (SDD §6.1).
+    func perform(_ ctx: StepContext) async throws {
+        guard exists(ctx.paths.magiskAPK) else { throw StepError.failed("Download Magisk first.") }
+        let controller = EmulatorController(paths: ctx.paths, avdName: ctx.variant.avdName)
+        ctx.log("Booting \(ctx.variant.avdName) stock to patch its ramdisk…")
+        ctx.progress(0.1)
+        try await controller.start()
+        let adb = try await controller.waitUntilBooted()
+        ctx.progress(0.5)
+        try await MagiskPatcher.patch(adb: adb, paths: ctx.paths, log: ctx.log)
+        ctx.progress(0.8)
+        ctx.log("Shutting down the stock boot…")
+        await controller.stop()
+        ctx.progress(1)
     }
 }
 
@@ -259,6 +289,16 @@ struct FirstBootStep: PipelineStep {
         guard let adb = await device(ctx) else { return .missing("Emulator isn’t running.") }
         return await adb.isBooted() ? .satisfied(adb.serial) : .missing("Emulator is booting…")
     }
+
+    func perform(_ ctx: StepContext) async throws {
+        let controller = EmulatorController(paths: ctx.paths, avdName: ctx.variant.avdName)
+        let rooted = ctx.variant == .rooted && exists(ctx.paths.patchedRamdisk)
+        ctx.log("$ emulator -avd \(ctx.variant.avdName) \(JanusConfig.emulatorFlags.joined(separator: " "))\(rooted ? " -ramdisk ramdisk-magisk.img" : "")")
+        try await controller.start()
+        let adb = try await controller.waitUntilBooted()
+        await controller.applyProxy(to: adb).forEach(ctx.log)
+        ctx.log("Booted: \(adb.serial)")
+    }
 }
 
 struct MagiskAppStep: PipelineStep {
@@ -271,16 +311,52 @@ struct MagiskAppStep: PipelineStep {
         guard let adb = await device(ctx) else { return .missing("Runs once the emulator is up.") }
         return await adb.installedPackages().contains(Self.package) ? .satisfied(nil) : .missing("Magisk app isn’t installed.")
     }
+
+    func perform(_ ctx: StepContext) async throws {
+        guard let adb = await device(ctx), await adb.isBooted() else {
+            throw StepError.failed("\(ctx.variant.avdName) isn’t running.")
+        }
+        ctx.log("$ adb install -r \(JanusConfig.magiskFileName)")
+        let result = await adb.run(["install", "-r", ctx.paths.magiskAPK.path], timeout: 300)
+        guard result.succeeded, result.output.contains("Success") else {
+            throw StepError.failed("Couldn’t install Magisk: \(result.output.lastLine)")
+        }
+    }
 }
 
 struct RootGrantStep: PipelineStep {
-    let id = "root-grant", title = "Grant root", subtitle = "One tap on “Grant” in the emulator", symbol = "hand.tap.fill"
+    let id = "root-grant", title = "Grant root", subtitle = "Root for adb shell, set at every boot", symbol = "hand.tap.fill"
     let group = StepGroup.emulator
     var variants: Set<EmulatorVariant> { rootedOnly }
 
     func check(_ ctx: StepContext) async -> CheckResult {
         guard let adb = await device(ctx) else { return .missing("Runs once the emulator is up.") }
         return await adb.hasRoot() ? .satisfied("uid=0(root)") : .missing("Shell doesn’t have root yet.")
+    }
+
+    /// The patched ramdisk grants root to adb shell at boot_completed (see MagiskPatcher), so this
+    /// normally succeeds within seconds. If it doesn't (an older patched ramdisk), Magisk's prompt
+    /// appears in the emulator window and we wait for a tap, then store a permanent policy (SDD §6.3).
+    func perform(_ ctx: StepContext) async throws {
+        guard let adb = await device(ctx), await adb.isBooted() else {
+            throw StepError.failed("\(ctx.variant.avdName) isn’t running.")
+        }
+        // magiskd needs a moment after boot before it answers su.
+        try await Task.sleep(for: .seconds(5))
+        ctx.log("Waiting for root. If Magisk shows a prompt in the emulator window, tap “Grant”.")
+        let deadline = Date().addingTimeInterval(120)
+        var granted = false
+        while Date() < deadline, !granted {
+            try Task.checkCancellation()
+            // su blocks while the prompt is open, so give it time to be answered.
+            granted = await adb.su("id", timeout: 30).output.contains("uid=0(root)")
+            if !granted { try await Task.sleep(for: .seconds(3)) }
+        }
+        guard granted else {
+            throw StepError.failed("Root wasn’t granted. In the emulator, open Magisk → Superuser, allow “Shell”, then run Set Up again.")
+        }
+        let policy = await adb.su("magisk --sqlite \"REPLACE INTO policies (uid,policy,until,logging,notification) VALUES(2000,2,0,1,0)\"", timeout: 15)
+        ctx.log(policy.succeeded ? "Root granted to the shell permanently." : "Root granted (couldn’t store the permanent policy: \(policy.output.lastLine)).")
     }
 }
 
