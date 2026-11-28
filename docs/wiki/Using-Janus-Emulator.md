@@ -35,6 +35,7 @@ The **Emulator** card has:
 - **Stop:** a clean shutdown (`sync` → power off → wait → `emu kill` as a last resort).
 - **Root shell:** opens Terminal with `adb shell su`. macOS asks once for Automation permission.
 - **Copy MCP path:** puts the path of `janus-mcp` on your clipboard (see [Connect AI Agents](Connect-AI-Agents.md)).
+- **Clear cache & files:** stops any running Janus emulator and deletes everything Janus created: both emulators (`Janus_Pixel8_API35` and `Janus_Pixel8_API35_Stock`) with all their apps and data, the patched ramdisk, the Magisk download, logs and proxy settings. It asks first and shows how much space it frees. The Android SDK, the system image and emulators you made yourself (for example in Android Studio) are kept. Press **Set Up** afterwards to build everything fresh.
 
 ## Logs
 

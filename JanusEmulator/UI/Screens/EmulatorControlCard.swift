@@ -9,6 +9,9 @@ struct EmulatorControlCard: View {
     @State private var copied = false
     @State private var showProxy = false
     @State private var proxy = ProxySettings()
+    @State private var confirmClear = false
+    @State private var clearItems: [EmulatorCleaner.Item] = []
+    @State private var clearSize: Int64 = 0
 
     var body: some View {
         ClayCard("Emulator", trailing: AnyView(statePill)) {
@@ -76,8 +79,58 @@ struct EmulatorControlCard: View {
                     .foregroundStyle(Janus.Palette.textSecondary)
                     .help(Self.mcpPath)
             }
+
+            HStack(spacing: Janus.Space.s) {
+                Text("Remove both Janus emulators and all their files. Set Up rebuilds them.")
+                    .font(Janus.Font.caption)
+                    .foregroundStyle(Janus.Palette.textTertiary)
+                Spacer()
+                Button { Task { await prepareClear() } } label: {
+                    Label("Clear cache & files", systemImage: "trash.fill")
+                }
+                    .buttonStyle(.clayDanger)
+                    .disabled(engine.isRunning || busy)
+                    .help("Deletes the Janus emulators, their data, the patched ramdisk, downloads and logs")
+            }
+        }
+        .confirmationDialog(clearItems.isEmpty ? "Nothing to clear" : "Clear cache & files?",
+                            isPresented: $confirmClear, titleVisibility: .visible) {
+            if !clearItems.isEmpty {
+                Button("Delete \(EmulatorCleaner.formatted(clearSize))", role: .destructive) { clear() }
+            }
+            Button(clearItems.isEmpty ? "OK" : "Cancel", role: .cancel) {}
+        } message: {
+            Text(clearMessage)
         }
         .task(id: "\(engine.isReady)-\(engine.variant)") { await refreshProxy(); await pollState() }
+    }
+
+    private var clearMessage: String {
+        guard !clearItems.isEmpty else { return "No Janus emulator files were found." }
+        return "This stops any running Janus emulator and permanently deletes:\n\n"
+            + clearItems.map { "• \($0.label)" }.joined(separator: "\n")
+            + "\n\nApps, files and root settings inside the emulators are lost. This can’t be undone. "
+            + "The Android SDK, the system image and emulators you made in Android Studio are kept."
+    }
+
+    /// Lists what would be removed and its size, then asks for confirmation.
+    private func prepareClear() async {
+        let paths: Paths
+        if let p = engine.paths { paths = p } else { paths = await Paths.resolve() }
+        let items = EmulatorCleaner.items(paths)
+        clearItems = items
+        clearSize = await Task.detached { EmulatorCleaner.size(of: items) }.value
+        confirmClear = true
+    }
+
+    private func clear() {
+        busy = true
+        Task {
+            await engine.clearCacheAndFiles()
+            state = await controller().status().state
+            await refreshProxy()
+            busy = false
+        }
     }
 
     private var statePill: some View {

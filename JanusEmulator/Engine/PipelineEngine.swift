@@ -72,6 +72,26 @@ final class PipelineEngine {
         runTask?.cancel()
     }
 
+    /// "Clear cache & files": stops the Janus emulators, deletes their AVDs and Janus's data
+    /// (see EmulatorCleaner), then re-checks every step so the list shows what Set Up will redo.
+    func clearCacheAndFiles() async {
+        guard !isRunning else { return }
+        isRunning = true
+        let paths = await Paths.resolve()
+        self.paths = paths
+        append(.info, "Clearing emulator cache and files…", step: nil)
+        do {
+            try await EmulatorCleaner.clear(paths) { [weak self] line in
+                Task { @MainActor in self?.append(.output, line, step: nil) }
+            }
+        } catch {
+            append(.error, error.localizedDescription, step: nil)
+        }
+        isRunning = false
+        for step in Steps.all { statuses[step.id] = .unknown }
+        await checkAll()
+    }
+
     private func run() async {
         isRunning = true
         defer { isRunning = false }

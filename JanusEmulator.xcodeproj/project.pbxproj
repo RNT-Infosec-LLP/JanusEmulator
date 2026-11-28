@@ -25,6 +25,7 @@
 		6957E03D1B4AA206439405FF /* janus-mcp in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = F99B106ACB85408194690E81 /* janus-mcp */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		6BAF0178003BAD8814FF9B1D /* ProcessRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F047F3D478312ABC7BB2AC /* ProcessRunner.swift */; };
 		6F93A0D786174A127A8A73E0 /* ClaySegmented.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A960641685DC541998C74DC /* ClaySegmented.swift */; };
+		7E9F59989F379D5F15D94BED /* EmulatorCleanerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00AFF42318B9B0180E5587FC /* EmulatorCleanerTests.swift */; };
 		807985373DEBBC80DF856CE3 /* EmulatorControlCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBFE455EBD79267F7B8B6AFA /* EmulatorControlCard.swift */; };
 		8094A53C5F1BB6D6D612160E /* APKManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A97B2DAD333DEC58998383A8 /* APKManifest.swift */; };
 		80A84533C61294003CDAB416 /* FooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77C2DF9CC2A4156F057764DA /* FooterView.swift */; };
@@ -40,9 +41,11 @@
 		AE8D4D5F01080F9C61C31862 /* PipelineStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDC772C76D16C7823ABBB12F /* PipelineStep.swift */; };
 		B25EEE93DA83C20D8BB8A4B1 /* LogConsole.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04F0FB2F3B7AB6E44F0ED2A6 /* LogConsole.swift */; };
 		B822C36E5CF3A815419013DE /* ProcessRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F047F3D478312ABC7BB2AC /* ProcessRunner.swift */; };
+		B90B6A7C26BE3E050D462EC9 /* EmulatorCleaner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 661736626708E35AC80CD9CE /* EmulatorCleaner.swift */; };
 		BE281870A9E5360412DF3E8D /* PipelineStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDC772C76D16C7823ABBB12F /* PipelineStep.swift */; };
 		C58AF66F770D4736EDE599BE /* HeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A5804C0B998D31D348DCB8 /* HeaderView.swift */; };
 		C58F78EC2EC342B6441647F2 /* JanusMCP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B1FCC5370EB63EF720BFD64 /* JanusMCP.swift */; };
+		CC63AD597337F831B22D9ACE /* EmulatorCleaner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 661736626708E35AC80CD9CE /* EmulatorCleaner.swift */; };
 		D18BAFE7F8379CB8EE30DC78 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50AD3C77DD1830208D3F387 /* RootView.swift */; };
 		D1F87EA8FBBF7B2642E50058 /* ClayComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D9B9DB3D78141207AD849DF /* ClayComponents.swift */; };
 		D31312AED8575C1C3722F253 /* TrafficProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5364D823731B0D60E70D1344 /* TrafficProxy.swift */; };
@@ -89,6 +92,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		00AFF42318B9B0180E5587FC /* EmulatorCleanerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmulatorCleanerTests.swift; sourceTree = "<group>"; };
 		04F0FB2F3B7AB6E44F0ED2A6 /* LogConsole.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogConsole.swift; sourceTree = "<group>"; };
 		09D2DC043DF002A36A3CD7A6 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		0E8E49E4C41713E2CF3312D3 /* VariantAndProxyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VariantAndProxyTests.swift; sourceTree = "<group>"; };
@@ -101,6 +105,7 @@
 		41D476F237C59E63D99D4929 /* Steps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Steps.swift; sourceTree = "<group>"; };
 		44957A62987876B11CA3BED9 /* LiveRootTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveRootTests.swift; sourceTree = "<group>"; };
 		5364D823731B0D60E70D1344 /* TrafficProxy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrafficProxy.swift; sourceTree = "<group>"; };
+		661736626708E35AC80CD9CE /* EmulatorCleaner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmulatorCleaner.swift; sourceTree = "<group>"; };
 		6CECEDF177B0F9ECB512CE8D /* MagiskModules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagiskModules.swift; sourceTree = "<group>"; };
 		71C42DC414D3A11F5A13386F /* JanusEmulator.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JanusEmulator.entitlements; sourceTree = "<group>"; };
 		77C2DF9CC2A4156F057764DA /* FooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FooterView.swift; sourceTree = "<group>"; };
@@ -199,6 +204,7 @@
 			children = (
 				BF4F283FC49197F9BAF6CF09 /* ADB.swift */,
 				A97B2DAD333DEC58998383A8 /* APKManifest.swift */,
+				661736626708E35AC80CD9CE /* EmulatorCleaner.swift */,
 				FE4F0DB1A9B136022984154F /* EmulatorController.swift */,
 				6CECEDF177B0F9ECB512CE8D /* MagiskModules.swift */,
 				381DCF32D911A3DBAA06F421 /* MagiskRoot.swift */,
@@ -261,6 +267,7 @@
 		AACFD41CFA7213F0FADC0DEB /* JanusEmulatorTests */ = {
 			isa = PBXGroup;
 			children = (
+				00AFF42318B9B0180E5587FC /* EmulatorCleanerTests.swift */,
 				898096FFA865ACF5776BDA44 /* InstallerTests.swift */,
 				F26106059D5F7D955ED0C9D3 /* JanusEmulatorTests.swift */,
 				44957A62987876B11CA3BED9 /* LiveRootTests.swift */,
@@ -405,6 +412,7 @@
 			files = (
 				DA41B05515F9AD74694E49D9 /* ADB.swift in Sources */,
 				A198559384D4F747DABA86F3 /* APKManifest.swift in Sources */,
+				B90B6A7C26BE3E050D462EC9 /* EmulatorCleaner.swift in Sources */,
 				F3E53A3AEA59219F8A503F56 /* EmulatorController.swift in Sources */,
 				1DEFAF1B99809D8B3241222D /* HTTPTransport.swift in Sources */,
 				EECA92C8FF74C9006F231A56 /* JanusConfig.swift in Sources */,
@@ -430,6 +438,7 @@
 				D1F87EA8FBBF7B2642E50058 /* ClayComponents.swift in Sources */,
 				35A57DFABF49167F614DB358 /* ClayModifiers.swift in Sources */,
 				6F93A0D786174A127A8A73E0 /* ClaySegmented.swift in Sources */,
+				CC63AD597337F831B22D9ACE /* EmulatorCleaner.swift in Sources */,
 				807985373DEBBC80DF856CE3 /* EmulatorControlCard.swift in Sources */,
 				E548982FB484742D1986CE8B /* EmulatorController.swift in Sources */,
 				80A84533C61294003CDAB416 /* FooterView.swift in Sources */,
@@ -458,6 +467,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7E9F59989F379D5F15D94BED /* EmulatorCleanerTests.swift in Sources */,
 				9786C3F8B0F8AB1478126C00 /* InstallerTests.swift in Sources */,
 				E1249ADE38853B604716DE48 /* JanusEmulatorTests.swift in Sources */,
 				18653D3406AEF247DBF2F8AF /* LiveRootTests.swift in Sources */,
@@ -551,7 +561,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -570,7 +580,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = NO;
@@ -634,7 +644,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -647,7 +657,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = NO;

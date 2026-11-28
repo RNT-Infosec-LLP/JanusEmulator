@@ -48,6 +48,7 @@ Download the new DMG and replace the app in Applications. Your emulators, the pa
 
 ## Uninstall
 
-1. Quit the app and stop the emulator.
-2. Delete `/Applications/Janus Emulator.app` and `~/Library/Application Support/JanusEmulator/`.
-3. Optional: remove the AVDs with `avdmanager delete avd -n Janus_Pixel8_API35` and `-n Janus_Pixel8_API35_Stock`.
+1. In the app, press **Clear cache & files** (on the Emulator card). It stops the emulators and removes both Janus emulators and all of Janus's data.
+2. Quit the app and delete `/Applications/Janus Emulator.app`.
+
+The Android SDK stays installed, since other tools use it too.

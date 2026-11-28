@@ -50,7 +50,11 @@ Janus 1.0.1+ grants root to adb shell at every boot, so a reboot fixes a stored 
 
 ## Re-root from scratch
 
-Delete `~/Library/Application Support/JanusEmulator/avd/Janus_Pixel8_API35/ramdisk-magisk.img` and press **Set Up**. The next run boots stock and patches a fresh ramdisk.
+Delete `~/Library/Application Support/JanusEmulator/avd/Janus_Pixel8_API35/ramdisk-magisk.img` and press **Set Up**. The next run boots stock and patches a fresh ramdisk. Apps and data inside the emulator are kept.
+
+## Start completely fresh
+
+Press **Clear cache & files** on the Emulator card, confirm, then press **Set Up**. This removes both Janus emulators with all their data, the patched ramdisk, downloads, logs and proxy settings, and rebuilds them. Use it when an emulator is badly broken or after updating the system image.
 
 ## Emulator stuck "offline" or won't boot
 
