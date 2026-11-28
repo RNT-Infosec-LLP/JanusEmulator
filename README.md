@@ -85,7 +85,7 @@ Pure Swift 6 and SwiftUI. No Electron, no Python runtime, no third-party package
 
 ### Download
 
-Grab **`JanusEmulator-1.0.1-arm64.dmg`** from the [latest release](https://github.com/RNT-Infosec-LLP/JanusEmulator/releases/latest), open it, and drag **Janus Emulator** into **Applications**.
+Grab **`JanusEmulator-1.0.2-arm64.dmg`** from the [latest release](https://github.com/RNT-Infosec-LLP/JanusEmulator/releases/latest), open it, and drag **Janus Emulator** into **Applications**.
 
 The build is ad-hoc signed, not notarized yet, so the first launch needs one extra step: right-click the app, choose **Open**, then confirm. You can also run:
 
